@@ -165,6 +165,7 @@ def run_batch(
     yaml_dir:    str  = "verified_policies",
     limit:       int | None = None,
     max_iter:    int  = 3,            # reduced for batch speed
+    mode:        str  = "full",       # full | generator_only | no_refine
 ) -> None:
     """
     Read csv_input, run the pipeline for each row, write results to csv_output.
@@ -219,7 +220,7 @@ def run_batch(
                 cfg.MAX_ITERATIONS = max_iter
 
                 try:
-                    result = pipeline.run(intent)
+                    result = pipeline.run(intent, mode=mode)
                 finally:
                     cfg.MAX_ITERATIONS = original_max
 

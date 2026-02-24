@@ -5,8 +5,9 @@ Batch runner for the multi-agent Kubernetes NetworkPolicy pipeline.
 Usage:
   python3 run_batch.py kubernetes_policies.csv
   python3 run_batch.py kubernetes_policies.csv --limit 10
-  python3 run_batch.py kubernetes_policies.csv --limit 10 --output results.csv --yaml-dir verified_policies
-  python3 run_batch.py kubernetes_policies.csv --max-iter 3
+  python3 run_batch.py kubernetes_policies.csv --mode generator_only  # ablation: no validation
+  python3 run_batch.py kubernetes_policies.csv --mode no_refine        # ablation: 1-shot verify
+  python3 run_batch.py kubernetes_policies.csv --mode full             # full pipeline (default)
 """
 
 import argparse
@@ -26,12 +27,12 @@ def main() -> None:
     )
     parser.add_argument(
         "--output", "-o",
-        default="small_model_batch_results.csv",
+        default="granite3-moe:latest_batch_results.csv",
         help="Output results CSV file path",
     )
     parser.add_argument(
         "--yaml-dir", "-y",
-        default="small_model_verified_policies",
+        default="granite3-moe:latest_verified_policies",
         help="Directory to save verified YAML files",
     )
     parser.add_argument(
@@ -46,6 +47,12 @@ def main() -> None:
         default=3,
         help="Max pipeline iterations per policy",
     )
+    parser.add_argument(
+        "--mode",
+        choices=["full", "generator_only", "no_refine"],
+        default="full",
+        help="Pipeline mode: full (default), generator_only (no validation), no_refine (1-shot verify)",
+    )
 
     args = parser.parse_args()
 
@@ -55,6 +62,7 @@ def main() -> None:
         yaml_dir   = args.yaml_dir,
         limit      = args.limit if args.limit > 0 else None,
         max_iter   = args.max_iter,
+        mode       = args.mode,
     )
 
 
