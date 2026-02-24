@@ -1,0 +1,1 @@
+row_id,policy_type,namespace,destination_cidr,allowed,nl_intent,status,error_type,error_detail,iterations_used,yaml_file

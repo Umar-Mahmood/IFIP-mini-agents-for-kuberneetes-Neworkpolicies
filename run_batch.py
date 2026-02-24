@@ -27,12 +27,12 @@ def main() -> None:
     )
     parser.add_argument(
         "--output", "-o",
-        default="granite3-moe:latest_batch_results.csv",
+        default="smollm2:latest_batch_results.csv",
         help="Output results CSV file path",
     )
     parser.add_argument(
         "--yaml-dir", "-y",
-        default="granite3-moe:latest_verified_policies",
+        default="smollm2:latest_verified_policies",
         help="Directory to save verified YAML files",
     )
     parser.add_argument(
